@@ -27,12 +27,16 @@ test("unsafe claims and URLs fail closed", () => {
     { ...base, availability: "available" },
     { ...base, item_id: "rights", image_url: "https://example.com/a.jpg" },
     { ...base, item_id: "host", source_url: "https://evil.example/a" },
+    { ...base, item_id: "port", source_url: "https://www.formalaffairbkk.com:444/a" },
+    { ...base, item_id: "date", checked_on: "2026-02-31" },
     { ...base, item_id: "price", rental_thb: -1 }
   ]);
   assert.deepEqual(result.rejected.map((x) => x.reason), [
     "UNSUPPORTED_AVAILABILITY_OR_RIGHTS",
     "UNSUPPORTED_AVAILABILITY_OR_RIGHTS",
     "SOURCE_HOST_MISMATCH",
+    "UNSAFE_URL",
+    "BAD_FIELDS",
     "BAD_THB"
   ]);
   assert.equal(result.inserted, 0);
